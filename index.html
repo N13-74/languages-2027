@@ -24,15 +24,21 @@
     </div>
     <div class="topic-filter">
       <select id="topicSelect" onchange="filterTopic()">
-        <option value="all">Все темы (40 слов)</option>
-        <option value="База">База для жизни</option>
-        <option value="Недвижимость">Недвижимость</option>
-        <option value="Право">Право и сделки</option>
+        <option value="all">Все темы</option>
+        <option value="Приветствие и прощание">👋 Приветствие и прощание</option>
+        <option value="Знакомство и гости">🤝 Знакомство и встреча гостей</option>
+        <option value="В аэропорту">✈️ В аэропорту</option>
+        <option value="В отеле">🏨 В отеле</option>
+        <option value="В ресторане">🍽️ В ресторане</option>
+        <option value="Найти дорогу">🧭 Найти дорогу</option>
+        <option value="Расположение">📍 Вверху, внизу, сбоку</option>
+        <option value="Недвижимость">🏢 Недвижимость</option>
+        <option value="Юриспруденция">⚖️ Юриспруденция</option>
       </select>
     </div>
     <div class="card" onclick="flipCard()">
-      <span id="counter" class="counter">1 / 20</span>
-      <span id="badge" class="badge">База</span>
+      <span id="counter" class="counter">1 / 65</span>
+      <span id="badge" class="badge">Приветствие и прощание</span>
       <div id="word-display" class="word">Hello</div>
       <div id="trans-display" class="transcription">[həˈləʊ / хэлоу]</div>
       <div id="meaning-display" class="meaning hidden">Здравствуйте / Привет</div>
@@ -88,7 +94,7 @@
     <div id="gram-en">
       <div class="gram-card">
         <h3>1. Порядок слов и глагол «быть»</h3>
-        <p>Строгий порядок: Кто + Что делает + Где. Глагол «быть» (am / is / are) никогда не пропускается.</p>
+        <p>В английском строгий порядок: Кто + Что делает + Где. Глагол «быть» (am/is/are) не пропускается.</p>
         <div class="gram-ex">I am a lawyer. — Я юрист. | This is a contract. — Это договор.</div>
       </div>
       <div class="gram-card">
@@ -98,7 +104,7 @@
       </div>
       <div class="gram-card">
         <h3>3. Артикли A / An и The</h3>
-        <p>A / An — любой, один из многих. The — конкретный, уже известный собеседникам предмет.</p>
+        <p>A/An — любой, один из многих. The — конкретный, уже известный собеседникам предмет.</p>
         <div class="gram-ex">I need a flat. — Мне нужна квартира. | Sign the contract. — Подпишите этот договор.</div>
       </div>
     </div>
@@ -127,15 +133,23 @@
     <input type="text" id="new-word" placeholder="Слово (на англ. или араб.)">
     <input type="text" id="new-trans" placeholder="Транскрипция [eng / рус]">
     <input type="text" id="new-meaning" placeholder="Перевод на русский">
-    <select id="new-topic"><option value="База">Тема: База</option><option value="Недвижимость">Тема: Недвижимость</option><option value="Право">Тема: Право</option></select>
+    <select id="new-topic">
+      <option value="Приветствие и прощание">Приветствие и прощание</option>
+      <option value="Знакомство и гости">Знакомство и встреча гостей</option>
+      <option value="В аэропорту">В аэропорту</option>
+      <option value="В отеле">В отеле</option>
+      <option value="В ресторане">В ресторане</option>
+      <option value="Найти дорогу">Найти дорогу</option>
+      <option value="Расположение">Вверху, внизу, сбоку</option>
+      <option value="Недвижимость">Недвижимость</option>
+      <option value="Юриспруденция">Юриспруденция</option>
+    </select>
     <button class="btn-save-word" type="button" onclick="addNewWord()">Сохранить в словарь</button>
   </div>
 </div>
-<script src="app.js?v=4"></script>
-<script src="alpha.js?v=4"></script>
-<script src="quiz.js?v=4"></script>
-<script src="gram.js?v=4"></script>
+<script src="app.js?v=5"></script>
+<script src="alpha.js?v=5"></script>
+<script src="quiz.js?v=5"></script>
+<script src="gram.js?v=5"></script>
 </body>
 </html>
-
-
