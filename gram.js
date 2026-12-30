@@ -1,3 +1,9 @@
+function setGramLang(l){
+  document.getElementById('gbtn-en').classList.toggle('active',l==='en');
+  document.getElementById('gbtn-ar').classList.toggle('active',l==='ar');
+  document.getElementById('gram-en').classList.toggle('hidden',l!=='en');
+  document.getElementById('gram-ar').classList.toggle('hidden',l!=='ar');
+}
 function switchTab(t){
   ['dict','alpha','quiz','gram'].forEach(m=>{
     const tab=document.getElementById('tab-'+m);
@@ -7,4 +13,3 @@ function switchTab(t){
   });
   if(t==='quiz'&&typeof qCur!=='undefined'&&!qCur)nextQuiz();
 }
-
