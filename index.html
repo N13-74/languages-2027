@@ -10,8 +10,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .app{width:100%;max-width:440px}
 header{text-align:center;margin-bottom:14px}
 h1{font-size:20px;margin-bottom:10px;color:#1e293b}
-.nav-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#e2e8f0;padding:4px;border-radius:12px;margin-bottom:12px}
-.nav-tabs button{padding:10px 4px;border:none;border-radius:9px;font-size:14px;font-weight:600;background:transparent;color:#475569;cursor:pointer}
+.nav-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#e2e8f0;padding:4px;border-radius:12px;margin-bottom:12px}
+.nav-tabs button{padding:9px 2px;border:none;border-radius:9px;font-size:13px;font-weight:600;background:transparent;color:#475569;cursor:pointer}
 .nav-tabs button.active{background:#fff;color:#0f172a;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .lang-switch{display:flex;gap:8px;margin-bottom:10px}
 .lang-switch button{flex:1;padding:11px;border:none;border-radius:10px;font-size:15px;font-weight:600;background:#e2e8f0;color:#475569;cursor:pointer}
@@ -22,7 +22,7 @@ h1{font-size:20px;margin-bottom:10px;color:#1e293b}
 .counter{position:absolute;top:12px;left:14px;font-size:12px;color:#94a3b8;font-weight:600}
 .word{font-size:32px;font-weight:700;margin-bottom:8px}
 .arabic{direction:rtl;font-size:44px;line-height:1.4}
-.transcription{font-size:17px;color:#64748b;margin-bottom:12px}
+.transcription{font-size:16px;color:#64748b;margin-bottom:12px}
 .meaning{font-size:21px;font-weight:600;color:#059669}
 .hidden{display:none!important}
 .tap-hint{position:absolute;bottom:12px;font-size:12px;color:#94a3b8}
@@ -51,6 +51,10 @@ h1{font-size:20px;margin-bottom:10px;color:#1e293b}
 .quiz-opt{padding:14px;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:16px;font-weight:600;color:#1e293b;cursor:pointer;text-align:left}
 .quiz-opt.correct{background:#dcfce7;border-color:#10b981;color:#065f46}
 .quiz-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.gram-card{background:#fff;border-radius:16px;padding:15px;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.gram-card h3{font-size:15px;color:#2563eb;margin-bottom:6px}
+.gram-card p{font-size:14px;line-height:1.4;color:#334155}
+.gram-ex{background:#f8fafc;padding:8px;border-radius:8px;font-size:13px;border-left:3px solid #0ea5e9;margin-top:6px}
 .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
 .add-form{background:#fff;padding:20px;border-radius:18px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
 .modal-header{display:flex;justify-content:space-between;align-items:center}
@@ -67,6 +71,7 @@ h1{font-size:20px;margin-bottom:10px;color:#1e293b}
       <button id="tab-dict" class="active" type="button" onclick="switchTab('dict')">📚 Словарь</button>
       <button id="tab-alpha" type="button" onclick="switchTab('alpha')">🔤 Алфавит</button>
       <button id="tab-quiz" type="button" onclick="switchTab('quiz')">🎯 Тест</button>
+      <button id="tab-gram" type="button" onclick="switchTab('gram')">📖 Грамм.</button>
     </div>
   </header>
   <div id="view-dict">
@@ -86,7 +91,7 @@ h1{font-size:20px;margin-bottom:10px;color:#1e293b}
       <span id="counter" class="counter">1 / 20</span>
       <span id="badge" class="badge">База</span>
       <div id="word-display" class="word">Hello</div>
-      <div id="trans-display" class="transcription">[хэлоу]</div>
+      <div id="trans-display" class="transcription">[həˈləʊ / хэлоу]</div>
       <div id="meaning-display" class="meaning hidden">Здравствуйте / Привет</div>
       <div class="tap-hint">Нажмите на карточку для перевода</div>
     </div>
@@ -126,25 +131,17 @@ h1{font-size:20px;margin-bottom:10px;color:#1e293b}
     <div class="quiz-box">
       <div id="quiz-score" class="quiz-score">Верных ответов: 0 из 0</div>
       <div id="quiz-word" class="word">Contract</div>
-      <div id="quiz-trans" class="transcription">[контрэкт]</div>
+      <div id="quiz-trans" class="transcription">[ˈkɒntrækt / контрэкт]</div>
       <button class="btn-mini-sound" type="button" onclick="speakQuiz()">🔊 Послушать слово</button>
       <div id="quiz-options" class="quiz-options"></div>
       <button class="btn-next" style="width:100%;margin-top:14px;padding:12px;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer" type="button" onclick="nextQuiz()">Следующий вопрос ➔</button>
     </div>
   </div>
-</div>
-<div id="add-modal" class="modal-overlay hidden">
-  <div class="add-form">
-    <div class="modal-header"><h3 id="modal-title">Новое слово</h3><button class="btn-close" type="button" onclick="closeAddModal()">✕</button></div>
-    <input type="text" id="new-word" placeholder="Слово (на англ. или араб.)">
-    <input type="text" id="new-trans" placeholder="Транскрипция [как читается]">
-    <input type="text" id="new-meaning" placeholder="Перевод на русский">
-    <select id="new-topic"><option value="База">Тема: База</option><option value="Недвижимость">Тема: Недвижимость</option><option value="Право">Тема: Право</option></select>
-    <button class="btn-save-word" type="button" onclick="addNewWord()">Сохранить в словарь</button>
-  </div>
-</div>
-<script src="app.js"></script>
-<script src="alpha.js"></script>
-<script src="quiz.js"></script>
-</body>
-</html>
+  <div id="view-gram" class="hidden">
+    <div class="gram-card">
+      <h3>🇬🇧 1. Порядок слов и глагол «быть»</h3>
+      <p>В английском строгий порядок: Кто + Что делает + Где. Глагол «быть» (am/is/are) не пропускается.</p>
+      <div class="gram-ex">I am a lawyer. — Я юрист. | This is a contract. — Это договор.</div>
+    </div>
+    <div class="gram-card">
+      <h3>🇬🇧 2. Артикли A и The</h3>
