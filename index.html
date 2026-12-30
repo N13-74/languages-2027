@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой тренажёр 2027</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .app { width: 100%; max-width: 420px; }
+    header { text-align: center; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin-bottom: 14px; color: #1e293b; }
+    .lang-switch { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; }
+    .lang-switch button {
+      flex: 1; padding: 10px; border: none; border-radius: 10px;
+      font-size: 16px; font-weight: 600; background: #e2e8f0; color: #475569; cursor: pointer;
+    }
+    .lang-switch button.active { background: #2563eb; color: #ffffff; }
+    .topic-filter select {
+      width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1;
+      font-size: 15px; background: #ffffff;
+    }
+    .card {
+      background: #ffffff; border-radius: 20px; padding: 30px 20px; min-height: 250px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; position: relative; cursor: pointer;
+    }
+    .badge {
+      position: absolute; top: 15px; right: 15px; background: #eff6ff; color: #2563eb;
+      padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    }
+    .word { font-size: 34px; font-weight: 700; margin-bottom: 8px; }
+    .arabic { direction: rtl; font-size: 46px; line-height: 1.4; }
+    .transcription { font-size: 18px; color: #64748b; margin-bottom: 16px; }
+    .meaning { font-size: 22px; font-weight: 600; color: #059669; }
+    .hidden { display: none !important; }
+    .tap-hint { position: absolute; bottom: 14px; font-size: 12px; color: #94a3b8; }
+    .controls { display: flex; gap: 12px; margin-top: 18px; }
+    .controls button {
+      flex: 1; padding: 14px; border: none; border-radius: 12px;
+      font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+    .btn-sound { background: #0ea5e9; color: white; }
+    .btn-next { background: #1e293b; color: white; }
+    .add-section { margin-top: 24px; }
+    .btn-toggle-add {
+      width: 100%; padding: 12px; background: #ffffff; border: 1px dashed #94a3b8;
+      border-radius: 12px; color: #475569; font-size: 15px; cursor: pointer;
+    }
+    .add-form {
+      background: #ffffff; padding: 16px; border-radius: 14px; margin-top: 10px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .add-form input, .add-form select {
+      padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px;
+    }
+    .btn-save-word {
+      padding: 12px; background: #10b981; color: white; border: none;
+      border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Мой тренажёр 2027</h1>
+      <div class="lang-switch">
+        <button id="btn-en" class="active" onclick="setLang('en')">🇬🇧 English</button>
+        <button id="btn-ar" onclick="setLang('ar')">🇦🇪 العربية</button>
+      </div>
+      <div class="topic-filter">
+        <select id="topicSelect" onchange="filterTopic()">
+          <option value="all">Все темы</option>
+          <option value="База">База</option>
+          <option value="Недвижимость">Недвижимость</option>
+          <option value="Право">Право</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <div class="card" onclick="flipCard()">
+        <span id="badge" class="badge">База</span>
+        <div id="word-display" class="word">Hello</div>
+        <div id="trans-display" class="transcription">[хэлоу]</div>
+        <div id="meaning-display" class="meaning hidden">Здравствуйте / Привет</div>
+        <div class="tap-hint">Нажмите на карточку для перевода</div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-sound" onclick="speakWord()">🔊 Озвучить</button>
+        <button class="btn-next" onclick="nextCard()">Дальше ➔</button>
+      </div>
+    </main>
+
+    <section class="add-section">
+      <button class="btn-toggle-add" onclick="toggleAddForm()">+ Добавить своё слово</button>
+      <div id="add-form" class="add-form hidden">
+        <input type="text" id="new-word" placeholder="Слово (на англ. или араб.)">
+        <input type="text" id="new-trans" placeholder="Транскрипция [как читается]">
+        <input type="text" id="new-meaning" placeholder="Перевод на русский">
+        <select id="new-topic">
+          <option value="База">Тема: База</option>
+          <option value="Недвижимость">Тема: Недвижимость</option>
+          <option value="Право">Тема: Право</option>
+        </select>
+        <button class="btn-save-word" onclick="addNewWord()">Сохранить в словарь</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const defaultData = {
+      en: [
+        { word: "Hello", trans: "[хэлоу]", meaning: "Здравствуйте / Привет", topic: "База" },
+        { word: "Real estate", trans: "[риэл истэйт]", meaning: "Недвижимость", topic: "Недвижимость" },
+        { word: "Contract", trans: "[контрэкт]", meaning: "Договор / Контракт", topic: "Право" },
+        { word: "Ownership", trans: "[оунэршип]", meaning: "Право собственности", topic: "Право" },
+        { word: "Property developer", trans: "[пропэрти дивэлопэр]", meaning: "Застройщик", topic: "Недвижимость" }
+      ],
+      ar: [
+        { word: "مَرْحَبًا", trans: "[мархабан]", meaning: "Здравствуйте / Привет", topic: "База" },
+        { word: "عَقَارَات", trans: "[акарат]", meaning: "Недвижимость", topic: "Недвижимость" },
+        { word: "عَقْد", trans: "[акд]", meaning: "Договор / Контракт", topic: "Право" },
+        { word: "مِلْكِيَّة", trans: "[милькийя]", meaning: "Право собственности", topic: "Право" },
+        { word: "مُطَوِّر عَقَارِي", trans: "[мутаввир акари]", meaning: "Застройщик", topic: "Недвижимость" }
+      ]
+    };
+
+    let dictionary = JSON.parse(localStorage.getItem('myLangDict2027')) || defaultData;
+    let currentLang = 'en';
+    let currentTopic = 'all';
+    let currentIndex = 0;
+
+    function getFilteredList() {
+      const list = dictionary[currentLang];
+      if (currentTopic === 'all') return list;
+      return list.filter(item => item.topic === currentTopic);
+    }
+
+    function renderCard() {
+      const list = getFilteredList();
+      const wordEl = document.getElementById('word-display');
+      const transEl = document.getElementById('trans-display');
+      const meaningEl = document.getElementById('meaning-display');
+      const badgeEl = document.getElementById('badge');
+
+      meaningEl.classList.add('hidden');
+
+      if (list.length === 0) {
+        wordEl.textContent = "Нет слов";
+        wordEl.classList.remove('arabic');
+        transEl.textContent = "Добавьте первое слово ниже";
+        badgeEl.textContent = currentTopic;
+        return;
+      }
+
+      if (currentIndex >= list.length) currentIndex = 0;
+      const item = list[currentIndex];
+
+      wordEl.textContent = item.word;
+      if (currentLang === 'ar') {
+        wordEl.classList.add('arabic');
+      } else {
+        wordEl.classList.remove('arabic');
+      }
+
+      transEl.textContent = item.trans;
+      meaningEl.textContent = item.meaning;
+      badgeEl.textContent = item.topic;
+    }
+
+    function flipCard() { document.getElementById('meaning-display').classList.toggle('hidden'); }
+
+    function nextCard() {
+      const list = getFilteredList();
+      if (list.length === 0) return;
+      currentIndex = (currentIndex + 1) % list.length;
+      renderCard();
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      currentIndex = 0;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+      renderCard();
+    }
+
+    function filterTopic() {
+      currentTopic = document.getElementById('topicSelect').value;
+      currentIndex = 0;
+      renderCard();
+    }
+
+    function speakWord() {
+      const list = getFilteredList();
+      if (list.length === 0) return;
+      const item = list[currentIndex];
+      const utterance = new SpeechSynthesisUtterance(item.word);
+      utterance.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
+      speechSynthesis.speak(utterance);
+    }
+
+    function toggleAddForm() { document.getElementById('add-form').classList.toggle('hidden'); }
+
+    function addNewWord() {
+      const word = document.getElementById('new-word').value.trim();
+      const trans = document.getElementById('new-trans').value.trim();
+      const meaning = document.getElementById('new-meaning').value.trim();
+      const topic = document.getElementById('new-topic').value;
+
+      if (!word || !meaning) {
+        alert("Пожалуйста, введите хотя бы слово и перевод!");
+        return;
+      }
+
+      dictionary[currentLang].push({
+        word: word,
+        trans: trans ? `[${trans.replace(/[\[\]]/g, '')}]` : "",
+        meaning: meaning,
+        topic: topic
+      });
+
+      localStorage.setItem('myLangDict2027', JSON.stringify(dictionary));
+      document.getElementById('new-word').value = '';
+      document.getElementById('new-trans').value = '';
+      document.getElementById('new-meaning').value = '';
+      toggleAddForm();
+
+      currentIndex = getFilteredList().length - 1;
+      renderCard();
+    }
+
+    renderCard();
+  </script>
+</body>
+</html>
