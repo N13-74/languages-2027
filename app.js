@@ -1,35 +1,3 @@
-```javascript
-const alphabet=[
-{c:"ا",n:"Алиф",s:"أَلِف",t:"Долгий [а], не соединяется слева",f:["ا","ا","ـا","ـا"]},
-{c:"ب",n:"Ба",s:"بَاء",t:"Обычный звук [б]",f:["ب","بـ","ـبـ","ـب"]},
-{c:"ت",n:"Та",s:"تَاء",t:"Мягкий звук [т]",f:["ت","تـ","ـتـ","ـت"]},
-{c:"ث",n:"Са",s:"ثَاء",t:"Межзубный [с] (англ. th)",f:["ث","ثـ","ـثـ","ـث"]},
-{c:"ج",n:"Джим",s:"جِيم",t:"Звук [дж] (джем)",f:["ج","جـ","ـجـ","ـج"]},
-{c:"ح",n:"Ха",s:"حَاء",t:"Глубокий выдох [х] из горла",f:["ح","حـ","ـحـ","ـح"]},
-{c:"خ",n:"Кха",s:"خَاء",t:"Твёрдый хриплый [х]",f:["خ","خـ","ـخـ","ـخ"]},
-{c:"د",n:"Даль",s:"دَال",t:"Звук [д], не соединяется слева",f:["د","د","ـد","ـد"]},
-{c:"ذ",n:"Заль",s:"ذَال",t:"Межзубный [з] (англ. this)",f:["ذ","ذ","ـذ","ـذ"]},
-{c:"ر",n:"Ра",s:"رَاء",t:"Раскатистый [р], не соед. слева",f:["ر","ر","ـر","ـر"]},
-{c:"ز",n:"Зай",s:"زَاي",t:"Звук [з], не соединяется слева",f:["ز","ز","ـز","ـز"]},
-{c:"س",n:"Син",s:"سِين",t:"Свистящий звук [с]",f:["س","سـ","ـسـ","ـس"]},
-{c:"ش",n:"Шин",s:"شِين",t:"Мягкий звук [ш]",f:["ش","شـ","ـشـ","ـش"]},
-{c:"ص",n:"Сад",s:"صَاد",t:"Твёрдый звук [с]",f:["ص","صـ","ـصـ","ـص"]},
-{c:"ض",n:"Дад",s:"ضَاد",t:"Твёрдый звук [д]",f:["ض","ضـ","ـضـ","ـض"]},
-{c:"ط",n:"Та (тв.)",s:"طَاء",t:"Твёрдый звук [т]",f:["ط","طـ","ـطـ","ـط"]},
-{c:"ظ",n:"За (тв.)",s:"ظَاء",t:"Твёрдый межзубный [з]",f:["ظ","ظـ","ـظـ","ـظ"]},
-{c:"ع",n:"Айн",s:"عَيْن",t:"Гортанный звук (сжатие горла)",f:["ع","عـ","ـعـ","ـع"]},
-{c:"غ",n:"Гайн",s:"غَيْن",t:"Гортанный [г] (грассирующий)",f:["غ","غـ","ـغـ","ـغ"]},
-{c:"ف",n:"Фа",s:"فَاء",t:"Обычный звук [ф]",f:["ف","فـ","ـفـ","ـف"]},
-{c:"ق",n:"Каф",s:"قَاف",t:"Глубокий заднеязычный [к]",f:["ق","قـ","ـقـ","ـق"]},
-{c:"ك",n:"Кяф",s:"كَاف",t:"Мягкий звук [к]",f:["ك","كـ","ـكـ","ـك"]},
-{c:"ل",n:"Лям",s:"لَام",t:"Мягкий звук [ль]",f:["ل","لـ","ـلـ","ـل"]},
-{c:"م",n:"Мим",s:"مِيم",t:"Обычный звук [м]",f:["م","مـ","ـمـ","ـم"]},
-{c:"ن",n:"Нун",s:"نُون",t:"Обычный звук [н]",f:["ن","نـ","ـنـ","ـن"]},
-{c:"ه",n:"Ха (лёгк.)",s:"هَاء",t:"Лёгкий выдох [х] (англ. h)",f:["ه","هـ","ـهـ","ـه"]},
-{c:"و",n:"Вав",s:"وَاو",t:"Звук [у] / [w], не соед. слева",f:["و","و","ـو","ـو"]},
-{c:"ي",n:"Йа",s:"يَاء",t:"Звук [й] или долгий [и]",f:["ي","يـ","ـيـ","ـي"]}
-];
-
 const defaultData={
 en:[
 {word:"Hello",trans:"[хэлоу]",meaning:"Здравствуйте / Привет",topic:"База"},
@@ -77,80 +45,49 @@ ar:[
 ]
 };
 
-let saved=JSON.parse(localStorage.getItem('myLangDict2027_v2'));
-if(!saved){
-const old=JSON.parse(localStorage.getItem('myLangDict2027'));
-saved=defaultData;
-if(old){['en','ar'].forEach(l=>{old[l].forEach(item=>{if(!saved[l].some(x=>x.word===item.word))saved[l].push(item)})})}
-localStorage.setItem('myLangDict2027_v2',JSON.stringify(saved));
-}
-let dictionary=saved,currentLang='en',currentTopic='all',currentIndex=0,selectedLetterIdx=0;
-let quizLang='en',quizCurrent=null,quizRight=0,quizTotal=0,quizAnswered=false;
+let dictionary=JSON.parse(localStorage.getItem('myLangDict2027_v2'))||defaultData;
+let currentLang='en',currentTopic='all',currentIndex=0;
 
-function switchMode(mode){
-['dict','alpha','quiz','gram'].forEach(m=>{
-document.getElementById('tab-'+m).classList.toggle('active',m===mode);
-document.getElementById('view-'+m).classList.toggle('hidden',m!==mode);
-});
-if(mode==='quiz'&&!quizCurrent)nextQuiz();
+function getFilteredList(){
+  const l=dictionary[currentLang];
+  return currentTopic==='all'?l:l.filter(i=>i.topic===currentTopic);
 }
-function speakText(text,lang){
-window.speechSynthesis.cancel();
-const u=new SpeechSynthesisUtterance(text),v=window.speechSynthesis.getVoices();
-if(lang==='ar'){
-const ar=v.find(x=>x.lang.toLowerCase().startsWith('ar'));
-if(ar){u.voice=ar;u.lang=ar.lang}else{u.lang='ar-001'}
-u.rate=0.82;
-}else{
-const en=v.find(x=>x.lang.toLowerCase().startsWith('en'));
-if(en){u.voice=en;u.lang=en.lang}else{u.lang='en-US'}
-}
-window.speechSynthesis.speak(u);
-}
-function initAlphabet(){
-const grid=document.getElementById('alpha-grid');grid.innerHTML='';
-alphabet.forEach((item,idx)=>{
-const d=document.createElement('div');
-d.className='letter-tile'+(idx===0?' selected':'');
-d.innerHTML='<div class="tile-ar">'+item.c+'</div><div class="tile-ru">'+item.n+'</div>';
-d.onclick=function(){selectLetter(idx,true)};
-grid.appendChild(d);
-});
-selectLetter(0,false);
-}
-function selectLetter(idx,play){
-selectedLetterIdx=idx;const item=alphabet[idx];
-document.querySelectorAll('.letter-tile').forEach((el,i)=>el.classList.toggle('selected',i===idx));
-document.getElementById('alpha-title').textContent=item.n+' ('+item.c+')';
-document.getElementById('alpha-desc').textContent=item.t;
-document.getElementById('f-iso').textContent=item.f;
-document.getElementById('f-ini').textContent=item.f;
-document.getElementById('f-mid').textContent=item.f;
-document.getElementById('f-fin').textContent=item.f;
-if(play)speakText(item.s,'ar');
-}
-function speakCurrentLetter(){speakText(alphabet[selectedLetterIdx].s,'ar')}
-function getFilteredList(){const l=dictionary[currentLang];return currentTopic==='all'?l:l.filter(i=>i.topic===currentTopic)}
 function renderCard(){
-const l=getFilteredList(),w=document.getElementById('word-display'),t=document.getElementById('trans-display'),m=document.getElementById('meaning-display'),b=document.getElementById('badge'),cnt=document.getElementById('counter');
-m.classList.add('hidden');
-if(!l.length){w.textContent="Нет слов";w.classList.remove('arabic');t.textContent="Добавьте слово ниже";b.textContent=currentTopic;cnt.textContent="0 / 0";return}
-if(currentIndex>=l.length)currentIndex=0;
-const i=l[currentIndex];w.textContent=i.word;
-currentLang==='ar'?w.classList.add('arabic'):w.classList.remove('arabic');
-t.textContent=i.trans;m.textContent=i.meaning;b.textContent=i.topic;cnt.textContent=(currentIndex+1)+' / '+l.length;
+  const l=getFilteredList(),w=document.getElementById('word-display'),t=document.getElementById('trans-display'),m=document.getElementById('meaning-display'),b=document.getElementById('badge'),cnt=document.getElementById('counter');
+  m.classList.add('hidden');
+  if(!l.length){w.textContent="Нет слов";w.classList.remove('arabic');t.textContent="Добавьте слово ниже";b.textContent=currentTopic;cnt.textContent="0 / 0";return}
+  if(currentIndex>=l.length)currentIndex=0;
+  const i=l[currentIndex];w.textContent=i.word;
+  currentLang==='ar'?w.classList.add('arabic'):w.classList.remove('arabic');
+  t.textContent=i.trans;m.textContent=i.meaning;b.textContent=i.topic;cnt.textContent=(currentIndex+1)+' / '+l.length;
 }
 function flipCard(){document.getElementById('meaning-display').classList.toggle('hidden')}
 function nextCard(){const l=getFilteredList();if(l.length){currentIndex=(currentIndex+1)%l.length;renderCard()}}
 function setLang(lang){currentLang=lang;currentIndex=0;document.getElementById('btn-en').classList.toggle('active',lang==='en');document.getElementById('btn-ar').classList.toggle('active',lang==='ar');renderCard()}
 function filterTopic(){currentTopic=document.getElementById('topicSelect').value;currentIndex=0;renderCard()}
-function speakWord(){const l=getFilteredList();if(l.length)speakText(l[currentIndex].word,currentLang)}
-function setQuizLang(lang){
-quizLang=lang;
-document.getElementById('q-btn-en').classList.toggle('active',lang==='en');
-document.getElementById('q-btn-ar').classList.toggle('active',lang==='ar');
-nextQuiz();
+function speakWord(){
+  const l=getFilteredList();if(!l.length)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(l[currentIndex].word),v=window.speechSynthesis.getVoices();
+  if(currentLang==='ar'){
+    const ar=v.find(x=>x.lang.toLowerCase().startsWith('ar'));
+    if(ar){u.voice=ar;u.lang=ar.lang}else{u.lang='ar-001'}
+    u.rate=0.82;
+  }else{
+    const en=v.find(x=>x.lang.toLowerCase().startsWith('en'));
+    if(en){u.voice=en;u.lang=en.lang}else{u.lang='en-US'}
+  }
+  window.speechSynthesis.speak(u);
 }
-function nextQuiz(){
-quizAnswered=false;
-const pool=dictionary[quizLang];
+if(typeof speechSynthesis!=='undefined'){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
+function openAddModal(){document.getElementById('modal-title').textContent=currentLang==='ar'?'Новое слово (العربية)':'Новое слово (English)';document.getElementById('add-modal').classList.remove('hidden')}
+function closeAddModal(){document.getElementById('add-modal').classList.add('hidden')}
+function addNewWord(){
+  const word=document.getElementById('new-word').value.trim(),trans=document.getElementById('new-trans').value.trim(),meaning=document.getElementById('new-meaning').value.trim(),topic=document.getElementById('new-topic').value;
+  if(!word||!meaning){alert("Пожалуйста, введите хотя бы слово и перевод!");return}
+  dictionary[currentLang].push({word:word,trans:trans?'['+trans.replace(/[\[\]]/g,'')+']':"",meaning:meaning,topic:topic});
+  localStorage.setItem('myLangDict2027_v2',JSON.stringify(dictionary));
+  document.getElementById('new-word').value='';document.getElementById('new-trans').value='';document.getElementById('new-meaning').value='';
+  closeAddModal();currentIndex=getFilteredList().length-1;renderCard();
+}
+renderCard();
