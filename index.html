@@ -10,6 +10,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .app{width:100%;max-width:440px}
 header{text-align:center;margin-bottom:14px}
 h1{font-size:20px;margin-bottom:10px;color:#1e293b}
+.nav-tabs{display:flex;gap:8px;background:#e2e8f0;padding:4px;border-radius:12px;margin-bottom:12px}
+.nav-tabs button{flex:1;padding:10px;border:none;border-radius:9px;font-size:15px;font-weight:600;background:transparent;color:#475569;cursor:pointer}
+.nav-tabs button.active{background:#fff;color:#0f172a;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .lang-switch{display:flex;gap:8px;margin-bottom:10px}
 .lang-switch button{flex:1;padding:11px;border:none;border-radius:10px;font-size:15px;font-weight:600;background:#e2e8f0;color:#475569;cursor:pointer}
 .lang-switch button.active{background:#2563eb;color:#fff}
@@ -28,6 +31,20 @@ h1{font-size:20px;margin-bottom:10px;color:#1e293b}
 .btn-sound{background:#0ea5e9;color:#fff}
 .btn-next{background:#1e293b;color:#fff}
 .btn-toggle-add{width:100%;padding:12px;margin-top:14px;background:#fff;border:2px dashed #94a3b8;border-radius:12px;color:#334155;font-size:15px;font-weight:600;cursor:pointer}
+.alpha-preview{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 20px rgba(15,23,42,.06)}
+.alpha-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.alpha-name{font-size:19px;font-weight:700;color:#1e293b}
+.alpha-tip{font-size:12px;color:#64748b;margin-top:2px}
+.btn-mini-sound{background:#0ea5e9;color:#fff;border:none;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
+.forms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl;text-align:center}
+.form-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 2px}
+.form-char{font-size:30px;font-weight:700;line-height:1.3}
+.form-label{font-size:11px;color:#64748b;direction:ltr}
+.alpha-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
+.letter-tile{background:#fff;border:2px solid transparent;border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.letter-tile.selected{border-color:#2563eb;background:#eff6ff}
+.tile-ar{font-size:28px;font-weight:700;line-height:1.3}
+.tile-ru{font-size:11px;font-weight:600;color:#475569;direction:ltr;margin-top:2px}
 .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
 .add-form{background:#fff;padding:20px;border-radius:18px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
 .modal-header{display:flex;justify-content:space-between;align-items:center}
@@ -40,6 +57,12 @@ h1{font-size:20px;margin-bottom:10px;color:#1e293b}
 <div class="app">
   <header>
     <h1>Мой тренажёр 2027</h1>
+    <div class="nav-tabs">
+      <button id="tab-dict" class="active" type="button" onclick="switchTab('dict')">📚 Словарь</button>
+      <button id="tab-alpha" type="button" onclick="switchTab('alpha')">🔤 Алфавит (عربي)</button>
+    </div>
+  </header>
+  <div id="view-dict">
     <div class="lang-switch">
       <button id="btn-en" class="active" type="button" onclick="setLang('en')">🇬🇧 English</button>
       <button id="btn-ar" type="button" onclick="setLang('ar')">🇦🇪 العربية</button>
@@ -52,39 +75,50 @@ h1{font-size:20px;margin-bottom:10px;color:#1e293b}
         <option value="Право">Право и сделки</option>
       </select>
     </div>
-  </header>
-  <div class="card" onclick="flipCard()">
-    <span id="counter" class="counter">1 / 20</span>
-    <span id="badge" class="badge">База</span>
-    <div id="word-display" class="word">Hello</div>
-    <div id="trans-display" class="transcription">[хэлоу]</div>
-    <div id="meaning-display" class="meaning hidden">Здравствуйте / Привет</div>
-    <div class="tap-hint">Нажмите на карточку для перевода</div>
+    <div class="card" onclick="flipCard()">
+      <span id="counter" class="counter">1 / 20</span>
+      <span id="badge" class="badge">База</span>
+      <div id="word-display" class="word">Hello</div>
+      <div id="trans-display" class="transcription">[хэлоу]</div>
+      <div id="meaning-display" class="meaning hidden">Здравствуйте / Привет</div>
+      <div class="tap-hint">Нажмите на карточку для перевода</div>
+    </div>
+    <div class="controls">
+      <button class="btn-sound" type="button" onclick="speakWord()">🔊 Озвучить</button>
+      <button class="btn-next" type="button" onclick="nextCard()">Дальше ➔</button>
+    </div>
+    <button class="btn-toggle-add" type="button" onclick="openAddModal()">+ Добавить своё слово</button>
   </div>
-  <div class="controls">
-    <button class="btn-sound" type="button" onclick="speakWord()">🔊 Озвучить</button>
-    <button class="btn-next" type="button" onclick="nextCard()">Дальше ➔</button>
+  <div id="view-alpha" class="hidden">
+    <div class="alpha-preview">
+      <div class="alpha-top">
+        <div style="text-align:left">
+          <div id="alpha-title" class="alpha-name">Алиф (ا)</div>
+          <div id="alpha-desc" class="alpha-tip">Долгий звук [а], не соединяется слева</div>
+        </div>
+        <button class="btn-mini-sound" type="button" onclick="speakCurLetter()">🔊 Звук</button>
+      </div>
+      <div class="forms-grid">
+        <div class="form-box"><div id="f-iso" class="form-char">ا</div><div class="form-label">Отдельно</div></div>
+        <div class="form-box"><div id="f-ini" class="form-char">ا</div><div class="form-label">В начале</div></div>
+        <div class="form-box"><div id="f-mid" class="form-char">ـا</div><div class="form-label">В середине</div></div>
+        <div class="form-box"><div id="f-fin" class="form-char">ـا</div><div class="form-label">В конце</div></div>
+      </div>
+    </div>
+    <div id="alpha-grid" class="alpha-grid"></div>
   </div>
-  <button class="btn-toggle-add" type="button" onclick="openAddModal()">+ Добавить своё слово</button>
 </div>
-
 <div id="add-modal" class="modal-overlay hidden">
   <div class="add-form">
-    <div class="modal-header">
-      <h3 id="modal-title">Новое слово</h3>
-      <button class="btn-close" type="button" onclick="closeAddModal()">✕</button>
-    </div>
+    <div class="modal-header"><h3 id="modal-title">Новое слово</h3><button class="btn-close" type="button" onclick="closeAddModal()">✕</button></div>
     <input type="text" id="new-word" placeholder="Слово (на англ. или араб.)">
     <input type="text" id="new-trans" placeholder="Транскрипция [как читается]">
     <input type="text" id="new-meaning" placeholder="Перевод на русский">
-    <select id="new-topic">
-      <option value="База">Тема: База</option>
-      <option value="Недвижимость">Тема: Недвижимость</option>
-      <option value="Право">Тема: Право</option>
-    </select>
+    <select id="new-topic"><option value="База">Тема: База</option><option value="Недвижимость">Тема: Недвижимость</option><option value="Право">Тема: Право</option></select>
     <button class="btn-save-word" type="button" onclick="addNewWord()">Сохранить в словарь</button>
   </div>
 </div>
 <script src="app.js"></script>
+<script src="alpha.js"></script>
 </body>
 </html>
