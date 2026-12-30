@@ -1,11 +1,11 @@
-```javascript
-let saved=JSON.parse(localStorage.getItem('myLangDict2027_v6'));
+let saved=JSON.parse(localStorage.getItem('myLangDict2027_v7'));
 if(!saved){
-  const old=JSON.parse(localStorage.getItem('myLangDict2027_v5'))||JSON.parse(localStorage.getItem('myLangDict2027_v4'));
+  const old=JSON.parse(localStorage.getItem('myLangDict2027_v6'))||JSON.parse(localStorage.getItem('myLangDict2027_v5'));
   saved=defaultData;
-  if(old){['en','ar'].forEach(l=>{old[l].forEach(item=>{if(!saved[l].some(x=>x.word===item.word))saved[l].push(item)})})}
-  localStorage.setItem('myLangDict2027_v6',JSON.stringify(saved));
+  if(old){['en','ar'].forEach(l=>{if(old[l])old[l].forEach(item=>{if(!saved[l].some(x=>x.word===item.word))saved[l].push(item)})})}
+  localStorage.setItem('myLangDict2027_v7',JSON.stringify(saved));
 }
+
 let dictionary=saved,currentLang='en',currentTopic='all',currentIndex=0;
 
 function getFilteredList(){
@@ -51,7 +51,7 @@ function addNewWord(){
   const topic=document.getElementById('new-topic').value;
   if(!word||!meaning){alert("Введите слово и перевод!");return;}
   dictionary[currentLang].push({word:word,trans:trans,meaning:meaning,topic:topic});
-  localStorage.setItem('myLangDict2027_v6',JSON.stringify(dictionary));
+  localStorage.setItem('myLangDict2027_v7',JSON.stringify(dictionary));
   document.getElementById('new-word').value="";
   document.getElementById('new-trans').value="";
   document.getElementById('new-meaning').value="";
