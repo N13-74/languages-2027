@@ -1,0 +1,56 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f1f5f9;color:#0f172a;display:flex;justify-content:center;padding:16px;min-height:100vh}
+.app{width:100%;max-width:440px}
+header{text-align:center;margin-bottom:14px}
+h1{font-size:20px;margin-bottom:10px;color:#1e293b}
+.nav-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#e2e8f0;padding:4px;border-radius:12px;margin-bottom:12px}
+.nav-tabs button{padding:9px 2px;border:none;border-radius:9px;font-size:13px;font-weight:600;background:transparent;color:#475569;cursor:pointer}
+.nav-tabs button.active{background:#fff;color:#0f172a;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.lang-switch{display:flex;gap:8px;margin-bottom:10px}
+.lang-switch button{flex:1;padding:11px;border:none;border-radius:10px;font-size:15px;font-weight:600;background:#e2e8f0;color:#475569;cursor:pointer}
+.lang-switch button.active{background:#2563eb;color:#fff}
+.topic-filter select{width:100%;padding:11px;border-radius:10px;border:1px solid #cbd5e1;font-size:15px;background:#fff;color:#0f172a;margin-bottom:14px}
+.card{background:#fff;border-radius:20px;padding:28px 18px;min-height:220px;box-shadow:0 10px 25px rgba(15,23,42,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;cursor:pointer}
+.badge{position:absolute;top:12px;right:12px;background:#eff6ff;color:#2563eb;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600}
+.counter{position:absolute;top:12px;left:14px;font-size:12px;color:#94a3b8;font-weight:600}
+.word{font-size:32px;font-weight:700;margin-bottom:8px}
+.arabic{direction:rtl;font-size:44px;line-height:1.4}
+.transcription{font-size:16px;color:#64748b;margin-bottom:12px}
+.meaning{font-size:21px;font-weight:600;color:#059669}
+.hidden{display:none!important}
+.tap-hint{position:absolute;bottom:12px;font-size:12px;color:#94a3b8}
+.controls{display:flex;gap:10px;margin-top:14px}
+.controls button{flex:1;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
+.btn-sound{background:#0ea5e9;color:#fff}
+.btn-next{background:#1e293b;color:#fff}
+.btn-toggle-add{width:100%;padding:12px;margin-top:14px;background:#fff;border:2px dashed #94a3b8;border-radius:12px;color:#334155;font-size:15px;font-weight:600;cursor:pointer}
+.alpha-preview{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 20px rgba(15,23,42,.06)}
+.alpha-top{display:flex;justify-content:space-between;align-items:center}
+.alpha-name{font-size:19px;font-weight:700;color:#1e293b}
+.alpha-tip{font-size:12px;color:#64748b;margin-top:4px}
+.btn-mini-sound{background:#0ea5e9;color:#fff;border:none;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
+.forms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl;text-align:center;margin-top:10px}
+.form-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 2px}
+.form-char{font-size:30px;font-weight:700;line-height:1.3}
+.form-label{font-size:11px;color:#64748b;direction:ltr}
+.alpha-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.letter-tile{background:#fff;border:2px solid transparent;border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.letter-tile.selected{border-color:#2563eb;background:#eff6ff}
+.tile-ar{font-size:26px;font-weight:700;line-height:1.3}
+.tile-ru{font-size:11px;font-weight:600;color:#475569;direction:ltr;margin-top:2px}
+.quiz-box{background:#fff;border-radius:20px;padding:22px 18px;box-shadow:0 10px 25px rgba(15,23,42,.08);text-align:center}
+.quiz-score{font-size:13px;font-weight:600;color:#2563eb;margin-bottom:10px}
+.quiz-options{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.quiz-opt{padding:14px;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:16px;font-weight:600;color:#1e293b;cursor:pointer;text-align:left}
+.quiz-opt.correct{background:#dcfce7;border-color:#10b981;color:#065f46}
+.quiz-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.gram-card{background:#fff;border-radius:16px;padding:15px;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.gram-card h3{font-size:15px;color:#2563eb;margin-bottom:6px}
+.gram-card p{font-size:14px;line-height:1.4;color:#334155}
+.gram-ex{background:#f8fafc;padding:8px;border-radius:8px;font-size:13px;border-left:3px solid #0ea5e9;margin-top:6px}
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
+.add-form{background:#fff;padding:20px;border-radius:18px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+.modal-header{display:flex;justify-content:space-between;align-items:center}
+.btn-close{background:#e2e8f0;border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}
+.add-form input,.add-form select{padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+.btn-save-word{padding:14px;background:#10b981;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer}
