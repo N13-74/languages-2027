@@ -1,133 +1,93 @@
 const defaultData={
 en:[
-{word:"Hello",trans:"[həˈləʊ / хэлоу]",meaning:"Здравствуйте / Привет",topic:"База"},
-{word:"Thank you",trans:"[ˈθæŋk juː / сэнк ю]",meaning:"Спасибо",topic:"База"},
-{word:"Please",trans:"[pliːz / плиз]",meaning:"Пожалуйста",topic:"База"},
-{word:"Yes / No",trans:"[jes / nəʊ | йес / ноу]",meaning:"Да / Нет",topic:"База"},
-{word:"Meeting",trans:"[ˈmiːtɪŋ / митинг]",meaning:"Встреча",topic:"База"},
-{word:"To sign",trans:"[tuː saɪn / ту сайн]",meaning:"Подписывать",topic:"База"},
+{word:"Hello",trans:"[həˈləʊ / хэлоу]",meaning:"Здравствуйте / Привет",topic:"Приветствие и прощание"},
+{word:"Good morning",trans:"[ɡʊd ˈmɔːnɪŋ / гуд морнинг]",meaning:"Доброе утро",topic:"Приветствие и прощание"},
+{word:"Good evening",trans:"[ɡʊd ˈiːvnɪŋ / гуд ивнинг]",meaning:"Добрый вечер",topic:"Приветствие и прощание"},
+{word:"Goodbye",trans:"[ˌɡʊdˈbaɪ / гудбай]",meaning:"До свидания",topic:"Приветствие и прощание"},
+{word:"See you soon",trans:"[siː juː suːn / си ю сун]",meaning:"До скорой встречи",topic:"Приветствие и прощание"},
+{word:"Have a nice day",trans:"[hæv ə naɪs deɪ / хэв э найс дэй]",meaning:"Хорошего дня",topic:"Приветствие и прощание"},
+{word:"Nice to meet you",trans:"[naɪs tuː miːt juː / найс ту мит ю]",meaning:"Приятно познакомиться",topic:"Знакомство и гости"},
+{word:"Welcome",trans:"[ˈwelkəm / уэлком]",meaning:"Добро пожаловать",topic:"Знакомство и гости"},
+{word:"My name is...",trans:"[maɪ neɪm ɪz / май нэйм из]",meaning:"Меня зовут...",topic:"Знакомство и гости"},
+{word:"Please come in",trans:"[pliːz kʌm ɪn / плиз кам ин]",meaning:"Пожалуйста, проходите",topic:"Знакомство и гости"},
+{word:"Have a seat",trans:"[hæv ə siːt / хэв э сит]",meaning:"Присаживайтесь",topic:"Знакомство и гости"},
+{word:"Would you like coffee or tea?",trans:"[wʊd juː laɪk ˈkɒfi ɔː tiː / вуд ю лайк кофи ор ти]",meaning:"Желаете кофе или чай?",topic:"Знакомство и гости"},
+{word:"Airport",trans:"[ˈeəpɔːt / эарпорт]",meaning:"Аэропорт",topic:"В аэропорту"},
+{word:"Passport control",trans:"[ˈpɑːspɔːt kənˈtrəʊl / паспорт контрол]",meaning:"Паспортный контроль",topic:"В аэропорту"},
+{word:"Boarding pass",trans:"[ˈbɔːdɪŋ pɑːs / бординг пасс]",meaning:"Посадочный талон",topic:"В аэропорту"},
+{word:"Luggage / Baggage",trans:"[ˈlʌɡɪdʒ / лагидж]",meaning:"Багаж",topic:"В аэропорту"},
+{word:"Departure / Arrival",trans:"[dɪˈpɑːtʃə / əˈraɪvl | дипарче / эррайвл]",meaning:"Вылет / Прилёт",topic:"В аэропорту"},
+{word:"Customs",trans:"[ˈkʌstəmz / кастомс]",meaning:"Таможня",topic:"В аэропорту"},
+{word:"Hotel",trans:"[həʊˈtel / хоутэл]",meaning:"Отель / Гостиница",topic:"В отеле"},
+{word:"Reservation / Booking",trans:"[ˌrezəˈveɪʃn / рэзэрвэйшн]",meaning:"Бронирование",topic:"В отеле"},
+{word:"Check-in / Check-out",trans:"[tʃek ɪn / tʃek aʊt | чек-ин / чек-аут]",meaning:"Заселение / Выезд",topic:"В отеле"},
+{word:"Room key",trans:"[ruːm kiː / рум ки]",meaning:"Ключ от номера",topic:"В отеле"},
+{word:"Reception",trans:"[rɪˈsepʃn / рисепшн]",meaning:"Стойка регистрации / Ресепшен",topic:"В отеле"},
+{word:"Breakfast included",trans:"[ˈbrekfəst ɪnˈkluːdɪd / брэкфаст инклудид]",meaning:"Завтрак включён",topic:"В отеле"},
+{word:"Menu",trans:"[ˈmenjuː / меню]",meaning:"Меню",topic:"В ресторане"},
+{word:"The bill, please",trans:"[ðə bɪl pliːz / зэ бил плиз]",meaning:"Счёт, пожалуйста",topic:"В ресторане"},
+{word:"A table for two",trans:"[ə ˈteɪbl fɔː tuː / э тэйбл фор ту]",meaning:"Столик на двоих",topic:"В ресторане"},
+{word:"Water",trans:"[ˈwɔːtə / уотэр]",meaning:"Вода",topic:"В ресторане"},
+{word:"Delicious",trans:"[dɪˈlɪʃəs / дилишес]",meaning:"Очень вкусно",topic:"В ресторане"},
+{word:"Waiter",trans:"[ˈweɪtə / уэйтэр]",meaning:"Официант",topic:"В ресторане"},
+{word:"To the right",trans:"[tuː ðə raɪt / ту зэ райт]",meaning:"Направо",topic:"Найти дорогу"},
+{word:"To the left",trans:"[tuː ðə left / ту зэ лефт]",meaning:"Налево",topic:"Найти дорогу"},
+{word:"Straight ahead",trans:"[streɪt əˈhed / стрэйт эхэд]",meaning:"Прямо вперёд",topic:"Найти дорогу"},
+{word:"Around the corner",trans:"[əˈraʊnd ðə ˈkɔːnə / эраунд зэ корнэр]",meaning:"За углом",topic:"Найти дорогу"},
+{word:"Crossroads / Intersection",trans:"[ˈkrɒsrəʊdz / кросроудз]",meaning:"Перекрёсток",topic:"Найти дорогу"},
+{word:"How do I get to...?",trans:"[haʊ duː aɪ ɡet tuː / хау ду ай гет ту]",meaning:"Как мне добраться до...?",topic:"Найти дорогу"},
+{word:"Above / At the top",trans:"[əˈbʌv / эбав]",meaning:"Вверху / Наверху",topic:"Расположение"},
+{word:"Below / At the bottom",trans:"[bɪˈləʊ / билоу]",meaning:"Внизу",topic:"Расположение"},
+{word:"On the side / Next to",trans:"[ɒn ðə saɪd / он зэ сайд]",meaning:"Сбоку / Рядом с",topic:"Расположение"},
+{word:"Inside / Outside",trans:"[ˌɪnˈsaɪd / ˌaʊtˈsaɪd | инсайд / аутсайд]",meaning:"Внутри / Снаружи",topic:"Расположение"},
+{word:"In front of / Behind",trans:"[ɪn frʌnt ɒv / bɪˈhaɪnd | ин франт оф / бихайнд]",meaning:"Спереди / Сзади",topic:"Расположение"},
 {word:"Real estate",trans:"[ˈrɪəl ɪˌsteɪt / риэл истэйт]",meaning:"Недвижимость",topic:"Недвижимость"},
 {word:"Property developer",trans:"[ˈprɒpəti dɪˈveləpə / пропэрти дивэлопэр]",meaning:"Застройщик",topic:"Недвижимость"},
 {word:"Title Deed",trans:"[ˈtaɪtl diːd / тайтл дид]",meaning:"Свидетельство о собственности",topic:"Недвижимость"},
 {word:"Lease / Rent",trans:"[liːs / rent | лиз / рэнт]",meaning:"Аренда",topic:"Недвижимость"},
-{word:"Buyer",trans:"[ˈbaɪə / байэр]",meaning:"Покупатель",topic:"Недвижимость"},
-{word:"Seller",trans:"[ˈselə / сэлэр]",meaning:"Продавец",topic:"Недвижимость"},
-{word:"Commission",trans:"[kəˈmɪʃn / комишн]",meaning:"Комиссия / Вознаграждение",topic:"Недвижимость"},
-{word:"Apartment",trans:"[əˈpɑːtmənt / апартмэнт]",meaning:"Квартира / Апартаменты",topic:"Недвижимость"},
-{word:"Villa",trans:"[ˈvɪlə / вила]",meaning:"Вилла / Дом",topic:"Недвижимость"},
+{word:"Buyer / Seller",trans:"[ˈbaɪə / ˈselə | байэр / сэлэр]",meaning:"Покупатель / Продавец",topic:"Недвижимость"},
+{word:"Apartment / Villa",trans:"[əˈpɑːtmənt / ˈvɪlə | апартмэнт / вила]",meaning:"Квартира / Вилла",topic:"Недвижимость"},
 {word:"Off-plan property",trans:"[ɒf plæn ˈprɒpəti / оф-плэн пропэрти]",meaning:"Строящаяся недвижимость",topic:"Недвижимость"},
-{word:"Ready property",trans:"[ˈredi ˈprɒpəti / рэди пропэрти]",meaning:"Готовая недвижимость",topic:"Недвижимость"},
-{word:"Commercial property",trans:"[kəˈmɜːʃl ˈprɒpəti / комёршл пропэрти]",meaning:"Коммерческая недвижимость",topic:"Недвижимость"},
 {word:"Down payment",trans:"[daʊn ˈpeɪmənt / даун пэймэнт]",meaning:"Первоначальный взнос",topic:"Недвижимость"},
 {word:"Installment plan",trans:"[ɪnˈstɔːlmənt plæn / инстолмэнт плэн]",meaning:"План рассрочки",topic:"Недвижимость"},
-{word:"Contract",trans:"[ˈkɒntrækt / контрэкт]",meaning:"Договор / Контракт",topic:"Право"},
-{word:"Ownership",trans:"[ˈəʊnəʃɪp / оунэршип]",meaning:"Право собственности",topic:"Право"},
-{word:"Power of Attorney",trans:"[ˈpaʊər əv əˈtɜːni / пауэр оф атёрни]",meaning:"Доверенность",topic:"Право"},
-{word:"Escrow account",trans:"[ˈeskrəʊ əˈkaʊnt / эскроу аккаунт]",meaning:"Эскроу-счёт (безопасная сделка)",topic:"Право"},
-{word:"Residency visa",trans:"[ˈrezɪdənsi ˈviːzə / рэзидэнси виза]",meaning:"Резидентская виза",topic:"Право"},
-{word:"Notary",trans:"[ˈnəʊtəri / ноутари]",meaning:"Нотариус",topic:"Право"},
-{word:"Law / Legal",trans:"[lɔː / ˈliːɡl | ло / лигал]",meaning:"Закон / Правовой",topic:"Право"},
-{word:"Sale and Purchase Agreement",trans:"[seɪl ænd ˈpɜːtʃəs əˈɡriːmənt / сэйл энд пёрчес агримэнт]",meaning:"Договор купли-продажи (SPA)",topic:"Право"},
-{word:"Deposit",trans:"[dɪˈpɒzɪt / дипозит]",meaning:"Задаток / Депозит",topic:"Право"},
-{word:"Registration fee",trans:"[ˌredʒɪˈstreɪʃn fiː / рэджистрэйшн фи]",meaning:"Регистрационный сбор / пошлина",topic:"Право"},
-{word:"Golden Visa",trans:"[ˈɡəʊldən ˈviːzə / голдэн виза]",meaning:"Золотая виза (долгосрочная)",topic:"Право"},
-{word:"Residence permit",trans:"[ˈrezɪdəns ˈpɜːmɪt / рэзидэнс пёрмит]",meaning:"Вид на жительство (ВНЖ)",topic:"Право"},
-{word:"Emirates ID",trans:"[ˈemɪrəts aɪ diː / эмирэтс ай-ди]",meaning:"Удостоверение личности резидента ОАЭ",topic:"Право"},
-{word:"Bank account",trans:"[bæŋk əˈkaʊnt / бэнк аккаунт]",meaning:"Банковский счёт",topic:"Право"},
-{word:"Due diligence",trans:"[djuː ˈdɪlɪdʒəns / дью дилидженс]",meaning:"Юридическая проверка объекта/сделки",topic:"Право"}
+{word:"Contract",trans:"[ˈkɒntrækt / контрэкт]",meaning:"Договор / Контракт",topic:"Юриспруденция"},
+{word:"Ownership",trans:"[ˈəʊnəʃɪp / оунэршип]",meaning:"Право собственности",topic:"Юриспруденция"},
+{word:"Power of Attorney",trans:"[ˈpaʊər əv əˈtɜːni / пауэр оф атёрни]",meaning:"Доверенность",topic:"Юриспруденция"},
+{word:"Escrow account",trans:"[ˈeskrəʊ əˈkaʊnt / эскроу аккаунт]",meaning:"Эскроу-счёт (безопасная сделка)",topic:"Юриспруденция"},
+{word:"Sale and Purchase Agreement",trans:"[seɪl ænd ˈpɜːtʃəs əˈɡriːmənt / сэйл энд пёрчес агримэнт]",meaning:"Договор купли-продажи (SPA)",topic:"Юриспруденция"},
+{word:"Golden Visa",trans:"[ˈɡəʊldən ˈviːzə / голдэн виза]",meaning:"Золотая виза",topic:"Юриспруденция"},
+{word:"Residence permit",trans:"[ˈrezɪdəns ˈpɜːmɪt / рэзидэнс пёрмит]",meaning:"Вид на жительство (ВНЖ)",topic:"Юриспруденция"},
+{word:"Emirates ID",trans:"[ˈemɪrəts aɪ diː / эмирэтс ай-ди]",meaning:"Удостоверение резидента ОАЭ",topic:"Юриспруденция"},
+{word:"Notary",trans:"[ˈnəʊtəri / ноутари]",meaning:"Нотариус",topic:"Юриспруденция"},
+{word:"Due diligence",trans:"[djuː ˈdɪlɪdʒəns / дью дилидженс]",meaning:"Юридическая проверка сделки",topic:"Юриспруденция"}
 ],
 ar:[
-{word:"مَرْحَبًا",trans:"[marhaban / мархабан]",meaning:"Здравствуйте / Привет",topic:"База"},
-{word:"شُكْرًا",trans:"[shukran / шукран]",meaning:"Спасибо",topic:"База"},
-{word:"مِنْ فَضْلِكَ",trans:"[min fadlik / мин фадлик]",meaning:"Пожалуйста",topic:"База"},
-{word:"نَعَمْ / لَا",trans:"[na'am / la | наам / ля]",meaning:"Да / Нет",topic:"База"},
-{word:"اِجْتِمَاع",trans:"[ijtima' / иджтима]",meaning:"Встреча",topic:"База"},
-{word:"تَوْقِيع",trans:"[tawqi' / тавки]",meaning:"Подпись / Подписание",topic:"База"},
-{word:"عَقَارَات",trans:"[aqarat / акарат]",meaning:"Недвижимость",topic:"Недвижимость"},
-{word:"مُطَوِّر عَقَارِي",trans:"[mutawwir aqari / мутаввир акари]",meaning:"Застройщик",topic:"Недвижимость"},
-{word:"سَنَد مِلْكِيَّة",trans:"[sanad milkiyya / санад милькийя]",meaning:"Свидетельство о собственности",topic:"Недвижимость"},
-{word:"إِيجَار",trans:"[ijar / иджар]",meaning:"Аренда",topic:"Недвижимость"},
-{word:"مُشْتَرِي",trans:"[mushtari / муштари]",meaning:"Покупатель",topic:"Недвижимость"},
-{word:"بَائِع",trans:"[ba'i / баи]",meaning:"Продавец",topic:"Недвижимость"},
-{word:"عُمُولَة",trans:"[umula / умуля]",meaning:"Комиссия",topic:"Недвижимость"},
-{word:"شَقَّة",trans:"[shaqqa / шакка]",meaning:"Квартира / Апартаменты",topic:"Недвижимость"},
-{word:"فِيلَّا",trans:"[villa / вилла]",meaning:"Вилла / Дом",topic:"Недвижимость"},
-{word:"عَقَار قَيْد الإِنْشَاء",trans:"[aqar qayd al-insha / акар кайд аль-инша]",meaning:"Строящаяся недвижимость (Off-plan)",topic:"Недвижимость"},
-{word:"عَقَار جَاهِز",trans:"[aqar jahiz / акар джахиз]",meaning:"Готовая недвижимость",topic:"Недвижимость"},
-{word:"عَقَار تِجَارِي",trans:"[aqar tijari / акар тиджари]",meaning:"Коммерческая недвижимость",topic:"Недвижимость"},
-{word:"دُفْعَة أُولَى",trans:"[duf'a ula / дуфа уля]",meaning:"Первоначальный взнос",topic:"Недвижимость"},
-{word:"خُطَّة سَدَاد",trans:"[khuttat sadad / хуттат садад]",meaning:"План рассрочки",topic:"Недвижимость"},
-{word:"عَقْد",trans:"[aqd / акд]",meaning:"Договор / Контракт",topic:"Право"},
-{word:"مِلْكِيَّة",trans:"[milkiyya / милькийя]",meaning:"Право собственности",topic:"Право"},
-{word:"تَوْكِيل رَسْمِي",trans:"[tawkil rasmi / тавкиль расми]",meaning:"Официальная доверенность",topic:"Право"},
-{word:"حِسَاب الضَّمَان",trans:"[hisab ad-daman / хисаб ад-даман]",meaning:"Эскроу-счёт (счёт гарантии)",topic:"Право"},
-{word:"تَأْشِيرَة إِقَامَة",trans:"[ta'shirat iqama / ташират икама]",meaning:"Резидентская виза",topic:"Право"},
-{word:"كَاتِب العَدْل",trans:"[katib al-adl / катиб аль-адль]",meaning:"Нотариус",topic:"Право"},
-{word:"قَانُون",trans:"[qanun / канун]",meaning:"Закон / Право",topic:"Право"},
-{word:"عَقْد بَيْع وَشِرَاء",trans:"[aqd bay' wa shira / акд бай ва шира]",meaning:"Договор купли-продажи",topic:"Право"},
-{word:"عَرْبُون",trans:"[arbun / арбун]",meaning:"Задаток / Депозит",topic:"Право"},
-{word:"رُسُوم التَّسْجِيل",trans:"[rusum at-tasjil / русум ат-тасджиль]",meaning:"Регистрационный сбор",topic:"Право"},
-{word:"الإِقَامَة الذَّهَبِيَّة",trans:"[al-iqama adh-dhahabiyya / аль-икама аз-захабийя]",meaning:"Золотая виза",topic:"Право"},
-{word:"تَصْرِيح إِقَامَة",trans:"[tasrih iqama / тасрих икама]",meaning:"Вид на жительство (ВНЖ)",topic:"Право"},
-{word:"الهُوِيَّة الإِمَارَاتِيَّة",trans:"[al-huwiyya al-imaratyya / аль-хувийя аль-имаратийя]",meaning:"Emirates ID (удостоверение резидента)",topic:"Право"},
-{word:"حِسَاب بَنْكِي",trans:"[hisab banki / хисаб банки]",meaning:"Банковский счёт",topic:"Право"},
-{word:"التَّدْقِيق القَانُونِي",trans:"[at-tadqiq al-qanuni / ат-тадкик аль-кануни]",meaning:"Юридическая проверка (Due diligence)",topic:"Право"}
-]
-};
-
-let saved=JSON.parse(localStorage.getItem('myLangDict2027_v4'));
-if(!saved){
-  const old=JSON.parse(localStorage.getItem('myLangDict2027_v3'));
-  saved=defaultData;
-  if(old){['en','ar'].forEach(l=>{old[l].forEach(item=>{if(!saved[l].some(x=>x.word===item.word))saved[l].push(item)})})}
-  localStorage.setItem('myLangDict2027_v4',JSON.stringify(saved));
-}
-let dictionary=saved,currentLang='en',currentTopic='all',currentIndex=0;
-
-function getFilteredList(){const l=dictionary[currentLang];return currentTopic==='all'?l:l.filter(i=>i.topic===currentTopic)}
-function renderCard(){
-  const l=getFilteredList(),w=document.getElementById('word-display'),t=document.getElementById('trans-display'),m=document.getElementById('meaning-display'),b=document.getElementById('badge'),cnt=document.getElementById('counter');
-  m.classList.add('hidden');
-  if(!l.length){w.textContent="Нет слов";w.classList.remove('arabic');t.textContent="Добавьте слово ниже";b.textContent=currentTopic;cnt.textContent="0 / 0";return}
-  if(currentIndex>=l.length)currentIndex=0;
-  const i=l[currentIndex];w.textContent=i.word;
-  currentLang==='ar'?w.classList.add('arabic'):w.classList.remove('arabic');
-  t.textContent=i.trans;m.textContent=i.meaning;b.textContent=i.topic;cnt.textContent=(currentIndex+1)+' / '+l.length;
-}
-function flipCard(){document.getElementById('meaning-display').classList.toggle('hidden')}
-function nextCard(){const l=getFilteredList();if(l.length){currentIndex=(currentIndex+1)%l.length;renderCard()}}
-function setLang(lang){currentLang=lang;currentIndex=0;document.getElementById('btn-en').classList.toggle('active',lang==='en');document.getElementById('btn-ar').classList.toggle('active',lang==='ar');renderCard()}
-function filterTopic(){currentTopic=document.getElementById('topicSelect').value;currentIndex=0;renderCard()}
-function speakWord(){
-  const l=getFilteredList();if(!l.length)return;
-  window.speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(l[currentIndex].word),v=window.speechSynthesis.getVoices();
-  if(currentLang==='ar'){const ar=v.find(x=>x.lang.toLowerCase().startsWith('ar'));if(ar){u.voice=ar;u.lang=ar.lang}else{u.lang='ar-001'}u.rate=0.82}
-  else{const en=v.find(x=>x.lang.toLowerCase().startsWith('en'));if(en){u.voice=en;u.lang=en.lang}else{u.lang='en-US'}}
-  window.speechSynthesis.speak(u);
-}
-if(typeof speechSynthesis!=='undefined'){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
-function openAddModal(){
-  document.getElementById('modal-title').textContent=currentLang==='ar'?'Новое слово (العربية)':'Новое слово (English)';
-  document.getElementById('add-modal').classList.remove('hidden');
-}
-function closeAddModal(){
-  document.getElementById('add-modal').classList.add('hidden');
-}
-function addNewWord(){
-  const word=document.getElementById('new-word').value.trim();
-  const trans=document.getElementById('new-trans').value.trim();
-  const meaning=document.getElementById('new-meaning').value.trim();
-  const topic=document.getElementById('new-topic').value;
-  if(!word||!meaning){alert("Пожалуйста, введите хотя бы слово и перевод!");return;}
-  const cleanTrans=trans?('['+trans.split('[').join('').split(']').join('')+']'):'';
-  dictionary[currentLang].push({word:word,trans:cleanTrans,meaning:meaning,topic:topic});
-  localStorage.setItem('myLangDict2027_v4',JSON.stringify(dictionary));
-  document.getElementById('new-word').value='';
-  document.getElementById('new-trans').value='';
-  document.getElementById('new-meaning').value='';
-  closeAddModal();
-  currentIndex=getFilteredList().length-1;
-  renderCard();
-}
-renderCard();
+{word:"مَرْحَبًا",trans:"[marhaban / мархабан]",meaning:"Здравствуйте / Привет",topic:"Приветствие и прощание"},
+{word:"صَبَاحُ الخَيْر",trans:"[sabah al-khayr / сабах аль-хайр]",meaning:"Доброе утро",topic:"Приветствие и прощание"},
+{word:"مَسَاءُ الخَيْر",trans:"[masa al-khayr / маса аль-хайр]",meaning:"Добрый вечер",topic:"Приветствие и прощание"},
+{word:"مَعَ السَّلَامَة",trans:"[ma'a as-salama / маа ас-саляма]",meaning:"До свидания",topic:"Приветствие и прощание"},
+{word:"إِلَى اللِّقَاء",trans:"[ila al-liqa / иля аль-лика]",meaning:"До встречи",topic:"Приветствие и прощание"},
+{word:"يَوْم سَعِيد",trans:"[yawm sa'id / йаум саид]",meaning:"Хорошего дня",topic:"Приветствие и прощание"},
+{word:"تَشَرَّفْنَا",trans:"[tasharrafna / ташаррафна]",meaning:"Приятно познакомиться",topic:"Знакомство и гости"},
+{word:"أَهْلًا وَسَهْلًا",trans:"[ahlan wa sahlan / ахлян уа сахлян]",meaning:"Добро пожаловать",topic:"Знакомство и гости"},
+{word:"اِسْمِي...",trans:"[ismi / исми]",meaning:"Меня зовут...",topic:"Знакомство и гости"},
+{word:"تَفَضَّلْ",trans:"[tafaddal / тафаддаль]",meaning:"Пожалуйста, проходите / угощайтесь",topic:"Знакомство и гости"},
+{word:"تَفَضَّلْ بِالجُلُوس",trans:"[tafaddal bil-julus / тафаддаль биль-джулюс]",meaning:"Присаживайтесь, пожалуйста",topic:"Знакомство и гости"},
+{word:"قَهْوَة أَمْ شَاي؟",trans:"[qahwa am shay / кахуа ам шай]",meaning:"Кофе или чай?",topic:"Знакомство и гости"},
+{word:"مَطَار",trans:"[matar / матар]",meaning:"Аэропорт",topic:"В аэропорту"},
+{word:"جَوَازَات السَّفَر",trans:"[jawazat as-safar / джавазат ас-сафар]",meaning:"Паспортный контроль",topic:"В аэропорту"},
+{word:"بِطَاقَة الصُّعُود",trans:"[bitaqat as-su'ud / битакат ас-сууд]",meaning:"Посадочный талон",topic:"В аэропорту"},
+{word:"أَمْتِعَة / حَقَائِب",trans:"[amti'a / haqa'ib | амтиа / хакаиб]",meaning:"Багаж / Чемоданы",topic:"В аэропорту"},
+{word:"مُغَادَرَة / وُصُول",trans:"[mughadara / wusul | мугадара / вусуль]",meaning:"Вылет / Прилёт",topic:"В аэропорту"},
+{word:"جَمَارِك",trans:"[jamarik / джамарик]",meaning:"Таможня",topic:"В аэропорту"},
+{word:"فُنْدُق",trans:"[funduq / фундук]",meaning:"Отель / Гостиница",topic:"В отеле"},
+{word:"حَجْز",trans:"[hajz / хаджз]",meaning:"Бронирование",topic:"В отеле"},
+{word:"تَسْجِيل الدُّخُول",trans:"[tasjil ad-dukhul / тасджиль ад-духуль]",meaning:"Заселение (Check-in)",topic:"В отеле"},
+{word:"مِفْتَاح الغُرْفَة",trans:"[miftah al-ghurfa / мифтах аль-гурфа]",meaning:"Ключ от номера",topic:"В отеле"},
+{word:"اِسْتِقْبَال",trans:"[istiqbal / истикбаль]",meaning:"Ресепшен / Приёмная",topic:"В отеле"},
+{word:"شَامِل الإِفْطَار",trans:"[shamil al-iftar / шамиль аль-ифтар]",meaning:"Завтрак включён",topic:"В отеле"},
+{word:"قَائِمَة الطَّعَام",trans:"[qa'imat at-ta'am / каимат ат-таам]",meaning:"Меню",topic:"В ресторане"},
+{word:"الحِسَاب مِنْ فَضْلِكَ",trans:"[al-hisab min fadlik / аль-хисаб мин фадлик]",meaning:"Счёт, пожалуйста",topic:"В ресторане"},
+{word:"طَاوِلَة لِشَخْصَيْن",trans:"[tawila li-shakhsayn / тавиля ли-шахсайн]",meaning:"Столик на двоих",topic:"В ресторане"},
+{word:"مَاء",trans:"[ma' / ма]",meaning:"Вода",topic:"В ресторане"},
+{word:"لَذِيذ جِدًّا",trans:"[ladhidh jiddan / лязиз джиддан]",meaning:"Очень вкусно",topic:"В ресторане"},
