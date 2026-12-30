@@ -52,8 +52,8 @@
     <div class="alpha-preview">
       <div class="alpha-top">
         <div style="text-align:left">
-          <div id="alpha-title" class="alpha-name">Эй (A a)</div>
-          <div id="alpha-desc" class="alpha-tip">В открытом слоге [эй]</div>
+          <div id="alpha-title" class="alpha-name">A a [eɪ / эй]</div>
+          <div id="alpha-desc" class="alpha-tip">В открытом слоге [eɪ / эй]</div>
         </div>
         <button class="btn-mini-sound" type="button" onclick="speakCurLetter()">🔊 Звук</button>
       </div>
@@ -81,25 +81,43 @@
     </div>
   </div>
   <div id="view-gram" class="hidden">
-    <div class="gram-card">
-      <h3>🇬🇧 1. Порядок слов и глагол «быть»</h3>
-      <p>В английском строгий порядок: Кто + Что делает + Где. Глагол «быть» (am/is/are) не пропускается.</p>
-      <div class="gram-ex">I am a lawyer. — Я юрист. | This is a contract. — Это договор.</div>
+    <div class="lang-switch">
+      <button id="gbtn-en" class="active" type="button" onclick="setGramLang('en')">🇬🇧 English</button>
+      <button id="gbtn-ar" type="button" onclick="setGramLang('ar')">🇦🇪 العربية</button>
     </div>
-    <div class="gram-card">
-      <h3>🇬🇧 2. Артикли A и The</h3>
-      <p>A/An — любой, один из многих. The — конкретный, уже известный предмет.</p>
-      <div class="gram-ex">I need a flat. — Мне нужна квартира. | Sign the contract. — Подпишите этот договор.</div>
+    <div id="gram-en">
+      <div class="gram-card">
+        <h3>1. Порядок слов и глагол «быть»</h3>
+        <p>Строгий порядок: Кто + Что делает + Где. Глагол «быть» (am / is / are) никогда не пропускается.</p>
+        <div class="gram-ex">I am a lawyer. — Я юрист. | This is a contract. — Это договор.</div>
+      </div>
+      <div class="gram-card">
+        <h3>2. Местоимения (Кто?)</h3>
+        <p>I (я), You (ты/вы), We (мы), They (они), He (он), She (она), It (оно/это — для предметов и компаний).</p>
+        <div class="gram-ex">We are partners. — Мы партнёры. | It is a good deal. — Это хорошая сделка.</div>
+      </div>
+      <div class="gram-card">
+        <h3>3. Артикли A / An и The</h3>
+        <p>A / An — любой, один из многих. The — конкретный, уже известный собеседникам предмет.</p>
+        <div class="gram-ex">I need a flat. — Мне нужна квартира. | Sign the contract. — Подпишите этот договор.</div>
+      </div>
     </div>
-    <div class="gram-card">
-      <h3>🇦🇪 3. Арабский: чтение и артикль «Аль-»</h3>
-      <p>Читается справа налево. Артикль الـ (Аль-) пишется слитно в начале слова вместо «The».</p>
-      <div class="gram-ex">عَقْد (aqd) — договор ➔ الْعَقْد (al-aqd) — этот договор.</div>
-    </div>
-    <div class="gram-card">
-      <h3>🇦🇪 4. Женский род и глагол «быть»</h3>
-      <p>В настоящем времени глагол «есть» не ставится. Буква ة в конце означает женский род.</p>
-      <div class="gram-ex">أَنَا مُحَامِيَة (ana muhamiya) — Я юрист (жен.).</div>
+    <div id="gram-ar" class="hidden">
+      <div class="gram-card">
+        <h3>1. Направление письма и огласовки</h3>
+        <p>Арабский читается справа налево. Короткие гласные ставятся значками: сверху (а — َ), снизу (и — ِ), петелькой сверху (у — ُ).</p>
+        <div class="gram-ex">كَتَبَ [kataba / катаба] — он написал.</div>
+      </div>
+      <div class="gram-card">
+        <h3>2. Определённый артикль «Аль-» (الـ)</h3>
+        <p>Заменяет английское «The». Пишется слитно в начале слова.</p>
+        <div class="gram-ex">عَقْد [aqd / акд] — договор ➔ الْعَقْد [al-aqd / аль-акд] — этот договор.</div>
+      </div>
+      <div class="gram-card">
+        <h3>3. Женский род и глагол «быть»</h3>
+        <p>В настоящем времени глагол «есть» не ставится. Буква ة (та-марбута) в конце слова указывает на женский род.</p>
+        <div class="gram-ex">أَنَا مُحَامِيَة [ana muhamiya / ана мухамия] — Я юрист (жен.).</div>
+      </div>
     </div>
   </div>
 </div>
