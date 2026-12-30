@@ -107,3 +107,27 @@ function speakWord(){
   window.speechSynthesis.speak(u);
 }
 if(typeof speechSynthesis!=='undefined'){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
+function openAddModal(){
+  document.getElementById('modal-title').textContent=currentLang==='ar'?'Новое слово (العربية)':'Новое слово (English)';
+  document.getElementById('add-modal').classList.remove('hidden');
+}
+function closeAddModal(){
+  document.getElementById('add-modal').classList.add('hidden');
+}
+function addNewWord(){
+  const word=document.getElementById('new-word').value.trim();
+  const trans=document.getElementById('new-trans').value.trim();
+  const meaning=document.getElementById('new-meaning').value.trim();
+  const topic=document.getElementById('new-topic').value;
+  if(!word||!meaning){alert("Пожалуйста, введите хотя бы слово и перевод!");return;}
+  const cleanTrans=trans?('['+trans.split('[').join('').split(']').join('')+']'):'';
+  dictionary[currentLang].push({word:word,trans:cleanTrans,meaning:meaning,topic:topic});
+  localStorage.setItem('myLangDict2027_v4',JSON.stringify(dictionary));
+  document.getElementById('new-word').value='';
+  document.getElementById('new-trans').value='';
+  document.getElementById('new-meaning').value='';
+  closeAddModal();
+  currentIndex=getFilteredList().length-1;
+  renderCard();
+}
+renderCard();
